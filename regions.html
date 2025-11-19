@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors Near You – MediAssist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f2fff9;
+            font-family: 'Poppins', sans-serif;
+        }
+		/* NAVBAR STYLE */
+#navbar {
+    width: 100%;
+    background: #00897b;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#navbar .logo {
+    color: white;
+    font-size: 26px;
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 17px;
+    transition: 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #c8fff3;
+}
+
+        header {
+            background: #0ea88a;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .region-container {
+            width: 90%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        .region {
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .region:hover {
+            transform: translateY(-7px);
+        }
+        #doctors {
+            width: 90%;
+            margin: 30px auto;
+            padding: 20px;
+            background: #e5fff4;
+            border-radius: 14px;
+            display: none;
+        }
+        #doctors h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<nav id="navbar">
+    <h2 class="logo">MediAssist</h2>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a href="regions.html">Regions</a></li>
+        <li><a href="symptoms.html">Symptoms</a></li>
+    </ul>
+</nav>
+
+<header>Doctors in Your Region</header>
+
+<div class="region-container">
+    <div class="region" onclick="showDoctors('Nizamabad')">Nizamabad</div>
+    <div class="region" onclick="showDoctors('Kamareddy')">Kamareddy</div>
+    <div class="region" onclick="showDoctors('Armoor')">Armoor</div>
+    <div class="region" onclick="showDoctors('Bodhan')">Bodhan</div>
+</div>
+
+<div id="doctors"></div>
+
+<script>
+function showDoctors(region) {
+    let data = {
+        "Nizamabad": [
+            "Dr. A. Shyam – General Physician (10 AM – 4 PM)"
+        ],
+        "Kamareddy": [
+            "Dr. Meena Reddy – Gynecologist (9 AM – 2 PM)"
+        ],
+        "Armoor": [
+            "Dr. Ravi Kumar – Pediatrician (11 AM – 5 PM)"
+        ],
+        "Bodhan": [
+            "Dr. S. Lakshmi – Cardiologist (12 PM – 6 PM)"
+        ]
+    };
+
+    let output = `<h3>Doctors in ${region}:</h3>`;
+    data[region].forEach(doc => output += "• " + doc + "<br>");
+
+    let box = document.getElementById("doctors");
+    box.innerHTML = output;
+    box.style.display = "block";
+}
+</script>
+
+</body>
+</html>

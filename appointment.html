@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAssist | Book Appointment</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f0faf7;
+            margin: 0;
+            padding: 0;
+        }
+/* NAVBAR STYLE */
+#navbar {
+    width: 100%;
+    background: #00897b;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#navbar .logo {
+    color: white;
+    font-size: 26px;
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 17px;
+    transition: 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: #c8fff3;
+}
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease;
+        }
+
+        h2 {
+            text-align: center;
+            color: #00897b;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #d1d1d1;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #00897b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #00695c;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            background: #e0f8f1;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            color: #00796b;
+            font-weight: bold;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Doctor list */
+        .doctor-section {
+            margin: 40px auto;
+            max-width: 900px;
+        }
+
+        .doctor-title {
+            text-align: center;
+            font-size: 24px;
+            color: #00695c;
+            margin-bottom: 15px;
+        }
+
+        .doctor-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .doctor-card {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .doctor-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .doctor-card h4 {
+            margin: 5px 0;
+            color: #00897b;
+        }
+
+        .doctor-card p {
+            margin: 3px 0;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+<nav id="navbar">
+    <h2 class="logo">MediAssist</h2>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a href="regions.html">Regions</a></li>
+        <li><a href="symptoms.html">Symptoms</a></li>
+    </ul>
+</nav>
+
+    <div class="container">
+        <h2>Book an Appointment</h2>
+
+        <form id="appointmentForm">
+            <label>Your Name</label>
+            <input type="text" required>
+
+            <label>Select Doctor</label>
+            <select required>
+                <option value="">-- Choose --</option>
+                <option>Dr. Kavitha (General Physician)</option>
+                <option>Dr. Mahesh (Child Specialist)</option>
+                <option>Dr. Ramesh (Skin Specialist)</option>
+                <option>Dr. Lakshmi (Women’s Health)</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" required>
+
+            <label>Time</label>
+            <input type="time" required>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="success-message" id="successMsg">
+            ✅ Appointment Scheduled Successfully!
+        </div>
+    </div>
+
+    <!-- Doctors Section -->
+    <div class="doctor-section">
+        <h3 class="doctor-title">Other Doctors You Can Consult</h3>
+
+        <div class="doctor-list">
+            <div class="doctor-card">
+                <img src="images/doctor1.jpg" alt="Doctor">
+                <h4>Dr. Sameer</h4>
+                <p>Cardiologist</p>
+                <p>Timings: 10 AM – 2 PM</p>
+            </div>
+
+            <div class="doctor-card">
+                <img src="images/doctor2.jpg" alt="Doctor">
+                <h4>Dr. Priya</h4>
+                <p>ENT Specialist</p>
+                <p>Timings: 2 PM – 6 PM</p>
+            </div>
+
+            <div class="doctor-card">
+                <img src="images/doctor3.jpg" alt="Doctor">
+                <h4>Dr. Arvind</h4>
+                <p>Orthopedic</p>
+                <p>Timings: 9 AM – 1 PM</p>
+            </div>
+
+            <div class="doctor-card">
+                <img src="images/doctor4.jpg" alt="Doctor">
+                <h4>Dr. Niharika</h4>
+                <p>Neurologist</p>
+                <p>Timings: 3 PM – 7 PM</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            document.getElementById("successMsg").style.display = "block";
+        });
+		function confirmAppointment(event){
+    event.preventDefault();
+    window.location.href = "index.html?appointment=success";
+}
+
+    </script>
+
+</body>
+</html>
